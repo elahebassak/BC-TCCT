@@ -1,0 +1,12 @@
+# Tier E: one-component-at-a-time ablation chain at d = 2N on the two cheapest codes
+#   rect PCM, untied, mask -> square PCM, untied, mask -> square PCM, tied, mask -> square PCM, tied, distance prior
+# plus BC-TCCT on (3,2,3) and the shared/unshared pair on (2,1,4).
+--code "(2,1,3)" --tie none --prior mask --pcm rect --d 160 --seed 0
+--code "(2,1,3)" --tie none --prior mask --pcm square --seed 0
+--code "(2,1,3)" --tie body --prior mask --pcm square --seed 0
+--code "(2,1,7)" --tie none --prior mask --pcm rect --d 80 --seed 0
+--code "(2,1,7)" --tie none --prior mask --pcm square --seed 0
+--code "(2,1,7)" --tie body --prior mask --pcm square --seed 0
+--code "(3,2,3)" --tie body --prior dist --seed 0
+--code "(2,1,4)" --tie body --prior dist --seed 0
+--code "(2,1,4)" --tie none --prior dist --seed 0

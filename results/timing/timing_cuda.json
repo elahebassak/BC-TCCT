@@ -1,0 +1,137 @@
+{
+ "device": "cuda",
+ "threads": null,
+ "gpu": "NVIDIA H100 80GB HBM3",
+ "results": {
+  "(2,1,3)": {
+   "states": 4,
+   "N": 80,
+   "acs_per_viterbi_pass": 320,
+   "acs_exact_ml": 1280,
+   "acs_wava2_max": 640,
+   "flops_bctcct": 688204800,
+   "us_per_frame": {
+    "1": {
+     "exact ML": 5509.867906293347,
+     "WAVA(2)": 6071.902063647003,
+     "WAVA(4)": 6034.269029869282,
+     "BC-TCCT (tie=body, dist)": 2956.165864195625,
+     "mask ablation (tie=body, mask)": 2605.9771353175165,
+     "equivariant (tie=full, dist)": 3473.410987781891
+    },
+    "2048": {
+     "exact ML": 2.9508844056189503,
+     "WAVA(2)": 6.311616752716345,
+     "WAVA(4)": 12.481458261131767,
+     "BC-TCCT (tie=body, dist)": 43.563091349804616,
+     "mask ablation (tie=body, mask)": 47.3213692116371,
+     "equivariant (tie=full, dist)": 39.149159765656805
+    }
+   }
+  },
+  "(2,1,4)": {
+   "states": 8,
+   "N": 80,
+   "acs_per_viterbi_pass": 640,
+   "acs_exact_ml": 5120,
+   "acs_wava2_max": 1280,
+   "flops_bctcct": 688204800,
+   "us_per_frame": {
+    "1": {
+     "exact ML": 5565.066677970915,
+     "WAVA(2)": 6142.647785171753,
+     "WAVA(4)": 6045.079658868697,
+     "BC-TCCT (tie=body, dist)": 2953.794564891079,
+     "mask ablation (tie=body, mask)": 2616.8406679252394,
+     "equivariant (tie=full, dist)": 3532.9802274684266
+    },
+    "2048": {
+     "exact ML": 2.9193946084860865,
+     "WAVA(2)": 6.335419320088652,
+     "WAVA(4)": 12.597369208996941,
+     "BC-TCCT (tie=body, dist)": 43.53060580797319,
+     "mask ablation (tie=body, mask)": 47.32805692107095,
+     "equivariant (tie=full, dist)": 39.20694699218075
+    }
+   }
+  },
+  "(2,1,7)": {
+   "states": 64,
+   "N": 40,
+   "acs_per_viterbi_pass": 2560,
+   "acs_exact_ml": 163840,
+   "acs_wava2_max": 5120,
+   "flops_bctcct": 86035200,
+   "us_per_frame": {
+    "1": {
+     "exact ML": 2850.2119657320854,
+     "WAVA(2)": 3381.2001656278385,
+     "WAVA(4)": 3381.602326093393,
+     "BC-TCCT (tie=body, dist)": 3025.2521661014557,
+     "mask ablation (tie=body, mask)": 2690.2988414099864,
+     "equivariant (tie=full, dist)": 3566.774834319285
+    },
+    "2048": {
+     "exact ML": 3.790212445899444,
+     "WAVA(2)": 3.5268468120164025,
+     "WAVA(4)": 6.835520890137458,
+     "BC-TCCT (tie=body, dist)": 11.173485007211845,
+     "mask ablation (tie=body, mask)": 12.241404400725742,
+     "equivariant (tie=full, dist)": 9.856740429654565
+    }
+   }
+  },
+  "(3,1,7)": {
+   "states": 64,
+   "N": 120,
+   "acs_per_viterbi_pass": 5120,
+   "acs_exact_ml": 327680,
+   "acs_wava2_max": 10240,
+   "flops_bctcct": 2322604800,
+   "us_per_frame": {
+    "1": {
+     "exact ML": 5658.901268274308,
+     "WAVA(2)": 6190.720141827946,
+     "WAVA(4)": 6116.21168810897,
+     "BC-TCCT (tie=body, dist)": 3047.9559985299907,
+     "mask ablation (tie=body, mask)": 2686.7202590938487,
+     "equivariant (tie=full, dist)": 3635.373568042315
+    },
+    "2048": {
+     "exact ML": 7.519662274437276,
+     "WAVA(2)": 6.375450011221671,
+     "WAVA(4)": 12.553460930593456,
+     "BC-TCCT (tie=body, dist)": 105.16826474713525,
+     "mask ablation (tie=body, mask)": 112.13249674331867,
+     "equivariant (tie=full, dist)": 104.73174008893693
+    }
+   }
+  },
+  "(3,2,3)": {
+   "states": 16,
+   "N": 120,
+   "acs_per_viterbi_pass": 2560,
+   "acs_exact_ml": 40960,
+   "acs_wava2_max": 5120,
+   "flops_bctcct": 2322604800,
+   "us_per_frame": {
+    "1": {
+     "exact ML": 5681.395705158772,
+     "WAVA(2)": 6102.526664418713,
+     "WAVA(4)": 6156.477449246897,
+     "BC-TCCT (tie=body, dist)": 3025.4554940778703,
+     "mask ablation (tie=body, mask)": 2657.8319348347873,
+     "equivariant (tie=full, dist)": 3618.0365515306967
+    },
+    "2048": {
+     "exact ML": 2.914510176818145,
+     "WAVA(2)": 6.420055734047815,
+     "WAVA(4)": 12.612932999025782,
+     "BC-TCCT (tie=body, dist)": 105.09417109005881,
+     "mask ablation (tie=body, mask)": 112.07886745978612,
+     "equivariant (tie=full, dist)": 104.50707114273428
+    }
+   }
+  }
+ }
+}

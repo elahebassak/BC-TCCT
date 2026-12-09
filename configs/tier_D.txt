@@ -1,0 +1,7 @@
+# Tier D (Reviewer 8BD4, point 1): exactly group-shift-equivariant variant (output head, normalisation gains
+# and attention heads tied as well).
+--code "(2,1,3)" --tie full --prior dist --seed 0
+--code "(2,1,4)" --tie full --prior dist --seed 0
+--code "(3,2,3)" --tie full --prior dist --seed 0
+--code "(2,1,7)" --tie full --prior dist --seed 0
+--code "(3,1,7)" --tie full --prior dist --seed 0

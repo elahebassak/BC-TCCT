@@ -1,0 +1,13 @@
+\begin{table}[H]
+\caption{Decoding time on the CPU of the same node, batch 256 ($\mu$s per frame)}
+\label{tab:cpu}\centering\footnotesize\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{l rrr rrr}\toprule
+& \multicolumn{3}{c}{1 thread} & \multicolumn{3}{c}{8 threads}\\\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Code & ML & WAVA(2) & BC-TCCT & ML & WAVA(2) & BC-TCCT\\\midrule
+(2,1,3) & 24 & 36 & 13462 & 19 & 36 & 3307\\
+(2,1,4) & 50 & 47 & 12960 & 25 & 42 & 3185\\
+(3,2,3) & 279 & 99 & 34355 & 52 & 56 & 7078\\
+(2,1,7) & 1232 & 51 & 2609 & 171 & 21 & 932\\
+(3,1,7) & 2400 & 105 & 34281 & 333 & 42 & 7066\\
+\bottomrule\end{tabular}
+\end{table}

@@ -1,0 +1,137 @@
+{
+ "device": "cpu",
+ "threads": 8,
+ "gpu": null,
+ "results": {
+  "(2,1,3)": {
+   "states": 4,
+   "N": 80,
+   "acs_per_viterbi_pass": 320,
+   "acs_exact_ml": 1280,
+   "acs_wava2_max": 640,
+   "flops_bctcct": 688204800,
+   "us_per_frame": {
+    "1": {
+     "exact ML": 2714.5740855358836,
+     "WAVA(2)": 2759.2294759534557,
+     "WAVA(4)": 2743.979211256613,
+     "BC-TCCT (tie=body, dist)": 7975.258195190226,
+     "mask ablation (tie=body, mask)": 7009.483269379975,
+     "equivariant (tie=full, dist)": 8161.486849582535
+    },
+    "256": {
+     "exact ML": 19.215447058924358,
+     "WAVA(2)": 36.07627424848167,
+     "WAVA(4)": 69.89871843643414,
+     "BC-TCCT (tie=body, dist)": 3307.3081041645005,
+     "mask ablation (tie=body, mask)": 3421.5777395729674,
+     "equivariant (tie=full, dist)": 2549.6337578942985
+    }
+   }
+  },
+  "(2,1,4)": {
+   "states": 8,
+   "N": 80,
+   "acs_per_viterbi_pass": 640,
+   "acs_exact_ml": 5120,
+   "acs_wava2_max": 1280,
+   "flops_bctcct": 688204800,
+   "us_per_frame": {
+    "1": {
+     "exact ML": 2678.945793837578,
+     "WAVA(2)": 2767.2103071587876,
+     "WAVA(4)": 2728.3939456171292,
+     "BC-TCCT (tie=body, dist)": 8041.960011932057,
+     "mask ablation (tie=body, mask)": 6989.91014641622,
+     "equivariant (tie=full, dist)": 8177.487097908647
+    },
+    "256": {
+     "exact ML": 24.92762064465965,
+     "WAVA(2)": 41.83371885377185,
+     "WAVA(4)": 82.98132779600564,
+     "BC-TCCT (tie=body, dist)": 3184.5486954201383,
+     "mask ablation (tie=body, mask)": 3273.3727865282467,
+     "equivariant (tie=full, dist)": 2526.0690615596104
+    }
+   }
+  },
+  "(2,1,7)": {
+   "states": 64,
+   "N": 40,
+   "acs_per_viterbi_pass": 2560,
+   "acs_exact_ml": 163840,
+   "acs_wava2_max": 5120,
+   "flops_bctcct": 86035200,
+   "us_per_frame": {
+    "1": {
+     "exact ML": 1802.640091963448,
+     "WAVA(2)": 1541.9006433039444,
+     "WAVA(4)": 1541.727594798072,
+     "BC-TCCT (tie=body, dist)": 4881.70615863055,
+     "mask ablation (tie=body, mask)": 3767.8693201508645,
+     "equivariant (tie=full, dist)": 5259.118115302087
+    },
+    "256": {
+     "exact ML": 171.0605599486292,
+     "WAVA(2)": 20.823846056073503,
+     "WAVA(4)": 20.954860505464517,
+     "BC-TCCT (tie=body, dist)": 932.2816927124222,
+     "mask ablation (tie=body, mask)": 951.5413155188273,
+     "equivariant (tie=full, dist)": 667.7361324894567
+    }
+   }
+  },
+  "(3,1,7)": {
+   "states": 64,
+   "N": 120,
+   "acs_per_viterbi_pass": 5120,
+   "acs_exact_ml": 327680,
+   "acs_wava2_max": 10240,
+   "flops_bctcct": 2322604800,
+   "us_per_frame": {
+    "1": {
+     "exact ML": 3619.34795644754,
+     "WAVA(2)": 2947.0826096596834,
+     "WAVA(4)": 2932.757212605622,
+     "BC-TCCT (tie=body, dist)": 13503.986610812228,
+     "mask ablation (tie=body, mask)": 12288.27660677646,
+     "equivariant (tie=full, dist)": 13498.284200818947
+    },
+    "256": {
+     "exact ML": 333.32589941892365,
+     "WAVA(2)": 41.8741811714465,
+     "WAVA(4)": 42.36126072567926,
+     "BC-TCCT (tie=body, dist)": 7065.680087331809,
+     "mask ablation (tie=body, mask)": 7431.061518218485,
+     "equivariant (tie=full, dist)": 6857.891808522254
+    }
+   }
+  },
+  "(3,2,3)": {
+   "states": 16,
+   "N": 120,
+   "acs_per_viterbi_pass": 2560,
+   "acs_exact_ml": 40960,
+   "acs_wava2_max": 5120,
+   "flops_bctcct": 2322604800,
+   "us_per_frame": {
+    "1": {
+     "exact ML": 2831.717913731922,
+     "WAVA(2)": 2850.1730783712487,
+     "WAVA(4)": 2829.057638055238,
+     "BC-TCCT (tie=body, dist)": 13614.032864190487,
+     "mask ablation (tie=body, mask)": 12364.734598740153,
+     "equivariant (tie=full, dist)": 13361.3576934052
+    },
+    "256": {
+     "exact ML": 52.27418965963201,
+     "WAVA(2)": 55.71050496010484,
+     "WAVA(4)": 110.81903004440032,
+     "BC-TCCT (tie=body, dist)": 7078.39709896992,
+     "mask ablation (tie=body, mask)": 7392.787778674877,
+     "equivariant (tie=full, dist)": 6877.833075577655
+    }
+   }
+  }
+ }
+}

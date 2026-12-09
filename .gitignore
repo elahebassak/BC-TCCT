@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+runs/
+logs/
+*.pt
+*.tmp
+supplementary/*.aux
+supplementary/*.log
+supplementary/*.out
+supplementary/build.log
+supplementary/pg-*.png
+supplementary/chk-*.png

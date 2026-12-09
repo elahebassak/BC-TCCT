@@ -1,0 +1,16 @@
+\begin{table}[!t]
+\caption{Shared versus unshared weights, $-\ln(\mathrm{BER})$ at 4/5/6\,dB (BC-TCCT: mean of three seeds)}
+\label{tab:sharingshort}\centering\footnotesize\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{llrc}\toprule
+Code & Decoder & Parameters & $-\ln(\mathrm{BER})$\\\midrule
+(2,1,3) & Unshared & 1,895,543 & 6.47/8.42/10.71\\
+ & BC-TCCT & 65,039 & 6.66/8.61/10.99\\
+ & Fully equiv. & 47,957 & 6.73/8.67/11.10\\
+ & Exact ML & & 6.96/8.77/11.22\\
+\midrule
+(2,1,7) & Unshared & 477,663 & 4.77/6.44/8.62\\
+ & BC-TCCT & 29,719 & 5.07/6.93/9.38\\
+ & Fully equiv. & 24,437 & 5.02/6.79/9.13\\
+ & Exact ML & & 8.48/11.60/15.36\\
+\bottomrule\end{tabular}
+\end{table}

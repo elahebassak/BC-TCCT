@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the paper."
+title: "BC-TCCT: Block-Circulant Structural Priors for Transformer Decoding of Tail-Biting Convolutional Codes"
+authors:
+  - family-names: Bassak
+    given-names: Elaheh
+    affiliation: University of Toronto
+  - family-names: Sousa
+    given-names: Elvino
+    affiliation: University of Toronto
+repository-code: "https://github.com/elahebassak/BC-TCCT"
+license: MIT
+preferred-citation:
+  type: conference-paper
+  title: "Block-Circulant Structural Priors for Transformer Decoding of Tail-Biting Convolutional Codes"
+  authors:
+    - family-names: Bassak
+      given-names: Elaheh
+    - family-names: Sousa
+      given-names: Elvino
+  conference:
+    name: "IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP)"
+  year: 2027
