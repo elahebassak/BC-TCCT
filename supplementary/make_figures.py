@@ -80,10 +80,10 @@ for c in CODES:
                 f"{trip(C(c, 'WAVA4'))} & {trip(PAPER[c]['ecct'])} & {trip(PAPER[c]['mask'])} & \\textbf{{{trip(PAPER[c]['bc'])}}}\\\\")
 save("tab_main", r"""
 \begin{table*}[!t]
-\caption{Updated main comparison: $-\ln(\mathrm{BER})$ at $E_b/N_0=4/5/6$\,dB (higher is better)}
+\caption{Updated main comparison: $-\ln(\mathrm{BER})$ at $E_b/N_0=4/5/6$\,dB (higher is better). Trellis decoders: new runs. Transformer decoders: Table~2 of the paper}
 \label{tab:main}\centering\footnotesize\setlength{\tabcolsep}{3.4pt}
 \begin{tabular}{lc cccc ccc}\toprule
-& & \multicolumn{4}{c}{Trellis decoders (new runs)} & \multicolumn{3}{c}{Transformer decoders (single forward pass)}\\
+& & \multicolumn{4}{c}{Trellis decoders} & \multicolumn{3}{c}{Transformer decoders (single forward pass)}\\
 \cmidrule(lr){3-6}\cmidrule(lr){7-9}
 Code & States & Exact ML & WAVA(1) & WAVA(2) & WAVA(4) & ECCT$_{\mathrm{pm}}$ & Mask ablation & BC-TCCT\\\midrule
 """ + "\n".join(rows) + r"""
@@ -113,7 +113,7 @@ gap = {c: [m - b for m, b in zip(C(c, "ML"), PAPER[c]["bc"])] for c in CODES}
 rows = [f"{c} & {STATES[c]} & {trip(gap[c])}\\\\" for c in CODES]
 save("tab_gap", r"""
 \begin{table}[!t]
-\caption{Distance of BC-TCCT to exact ML in nats of $-\ln(\mathrm{BER})$ at 4/5/6\,dB}
+\caption{Distance of BC-TCCT (Table~2 of the paper) to exact ML (new runs) in nats of $-\ln(\mathrm{BER})$ at 4/5/6\,dB}
 \label{tab:gap}\centering\footnotesize
 \begin{tabular}{lcc}\toprule Code & States & Gap to exact ML\\\midrule
 """ + "\n".join(rows) + r"""
@@ -314,7 +314,7 @@ save("tab_components", r"""
 Component (comparison) & (2,1,3) & (2,1,4) & (3,2,3) & 802.11 (2,1,7) & LTE (3,1,7)\\\midrule
 Square PCM, $d=2N$, sharing (mask ablation vs.\ ECCT$_{\mathrm{pm}}$) & """ + " & ".join(d(PAPER[c]["mask"], PAPER[c]["ecct"]) for c in CODES) + r"""\\
 Circular distance prior (BC-TCCT vs.\ mask ablation) & """ + " & ".join(d(PAPER[c]["bc"], PAPER[c]["mask"]) for c in CODES) + r"""\\
-Weight sharing alone (shared vs.\ unshared, new runs) & """ + " & ".join(trip(N(c, "body")[0] - N(c, "none")[0]) if have(c) else "in progress" for c in CODES) + r"""\\\midrule
+Weight sharing alone (shared vs.\ unshared, new runs) & """ + " & ".join(trip(N(c, "body")[0] - N(c, "none")[0]) if have(c) else "final version" for c in CODES) + r"""\\\midrule
 Total gain of BC-TCCT over ECCT$_{\mathrm{pm}}$ & """ + " & ".join(d(PAPER[c]["bc"], PAPER[c]["ecct"]) for c in CODES) + r"""\\
 \bottomrule\end{tabular}
 \end{table*}""")

@@ -42,10 +42,10 @@ comment of Reviewers 93C8 and 8BD4 with new measurements: the WAVA baseline impl
 together with exact maximum likelihood (ML) decoding on all five codes, a same-device complexity comparison,
 the unshared-weight model of Table~1, three training seeds and frame error rates, a fully
 group-shift-equivariant variant of \bc{}, a decomposition of the gain into its components, and an analysis of the
-64-state codes. The new experiments confirm the central strengths of the paper: \bc{} decodes within 0.08 to
+64-state codes. The updated results support the central claims of the paper: \bc{} decodes within 0.08 to
 0.81 nats of exact ML on all codes with up to 16 trellis states in a single forward pass, it outperforms the
 parameter-matched ECCT on every code, and quasi-cyclic weight sharing \emph{improves} accuracy while storing
-only 3 to 6\% of the parameters. All code, raw results and the scripts that produce every table and figure are
+only 3 to 6\% of the parameters. On the 64-state codes the trellis decoders remain ahead, which we analyse. All code, raw results and the scripts that produce every table and figure are
 available at \repo.
 \end{abstract}
 
@@ -60,8 +60,8 @@ Tail-biting convolutional codes, quasi-cyclic codes, neural decoding, Transforme
 We thank both reviewers for their careful and constructive reviews. Both reviewers consider the work clearly
 within scope; Reviewer 93C8 highlights the parameter reduction to 3.3 to 6.3\% obtained by sharing weights
 along the quasi-cyclic structure and the near-ML BER on the 4-, 8- and 16-state codes, and Reviewer 8BD4 rates
-the novelty as a clear extension of existing methods. Following the reviews, we ran every requested experiment
-on the Rorqual cluster of the Digital Research Alliance of Canada. Table~\ref{tab:overview} maps each comment to
+the novelty as moderate, with clear extensions of existing methods. Following the reviews, we ran the requested
+experiments on the Rorqual cluster of the Digital Research Alliance of Canada. Table~\ref{tab:overview} maps each comment to
 the section and the evidence that answers it, and Section~\ref{sec:final} lists the corresponding changes in
 the final version of the paper.
 
@@ -88,12 +88,15 @@ Comment & New experiment & Evidence\\\midrule
 All experiments use BPSK over the AWGN channel, the five tail-biting codes of Table~1 of the paper, and
 $E_b/N_0\in\{4,5,6\}$\,dB. As in the paper, the BER is measured over the $N$ codeword bits and reported as
 $-\ln(\mathrm{BER})$, so that higher is better and a difference of one nat is a factor $e\approx2.72$ in BER.
-Every point uses at least $10^5$ frames and, unless stated otherwise, at least 100 frame errors. The trellis
-decoders and the Transformer decoders are implemented in the same framework (PyTorch) and see identical noise
-realizations. Transformer decoders follow the training protocol of the paper: 1000 epochs of 1000 minibatches of
+Every point of the trellis decoders is based on at least 100 frame errors of exact ML, except the LTE code at
+6\,dB (18 frame errors after $7\times10^{8}$ frames); every point of the Transformer decoders uses at least
+$10^5$ frames and 100 frame errors. Exact ML and WAVA are compared on identical noise realizations. All decoders
+are implemented in the same framework (PyTorch). Transformer decoders follow the training protocol of the paper: 1000 epochs of 1000 minibatches of
 128 all-zero codewords, Adam with cosine decay from $10^{-4}$ to $10^{-6}$, six layers, $d=2N$, and the
-final-epoch model is evaluated on random codewords. Our implementation reproduces the parameter counts of
-Table~1 of the paper exactly (65{,}039, 29{,}719 and 141{,}907) and its BER closely (Table~\ref{tab:seeds}).
+final-epoch model is evaluated on random codewords. The new Transformer runs use the implementation released
+with this document; it reproduces the parameter counts of Table~1 of the paper exactly (65{,}039, 29{,}719 and
+141{,}907) and its BER within 0.3 nats (Table~\ref{tab:seeds}). New Transformer runs cover the (2,1,3) and 802.11
+(2,1,7) codes; for the other codes the Transformer entries are those of Table~2 of the paper.
 
 %=====================================================================================================
 \section{Response to Reviewer 93C8}
@@ -102,8 +105,10 @@ Table~1 of the paper exactly (65{,}039, 29{,}719 and 141{,}907) and its BER clos
 \subsection{Comment 1: WAVA baseline}
 \label{sec:wava}
 
-\comment{The WAVA baseline needs to be verified; [7] reports near-ML performance for WAVA. Please check the stopping
-criteria and fallback rules after reaching the iteration limit with reference to [7].}
+\comment{The WAVA baseline needs to be verified. For the four-state code, at 6 dB, the BER of WAVA(2) is
+approximately 9.6 times that of exact ML, whereas [7] reports near-ML performance for WAVA. Please check the stopping
+criteria and fallback rules after reaching the iteration limit with reference to [7]. For LTE codes, BC-TCCT has a
+higher BER than WAVA(2) at all three tested SNRs.}
 
 \resp We thank the reviewer for this careful check. We implemented WAVA($I$) following [7] step by step:
 iteration~1 starts from equal state metrics and every further iteration starts from the final metrics of the
@@ -117,9 +122,9 @@ $7\times10^{8}$ frames per point.
 Table~\ref{tab:main} and Fig.~\ref{fig:ber} show the result; Table~\ref{tab:ferc} in the Appendix reports the
 FER, the number of frame errors and the number of frames behind every point. With this implementation WAVA(2) attains exact ML performance on the
 4-, 8- and 16-state codes and on the LTE code, and is within 0.39 to 0.53 nats of exact ML on the 802.11 code,
-in agreement with [7]. The larger frame budget also resolves the exact ML points of the LTE code that were limited
-by the frame budget in Table~2 of the paper. These curves will replace the WAVA columns of Table~2 in the final
-version.
+in agreement with [7]. The larger frame budget also firms up the exact ML points that were limited by the frame
+budget in Table~2 of the paper (now 100 frame errors, and 18 for the LTE code at 6\,dB). These results will
+replace the WAVA and exact ML columns of Table~2 in the final version.
 
 \input{tables/tab_main.tex}
 
@@ -135,16 +140,19 @@ parameter-matched ECCT on every code. The LTE exact ML point at 6\,dB is based o
 Table~\ref{tab:gap} quantifies the position of \bc{} relative to exact ML and therefore relative to WAVA: on all
 codes with up to 16 trellis states, \bc{} is within 0.08 to 0.81 nats of exact ML, i.e.\ its BER is within a
 factor 1.1 to 2.3 of the optimum, while decoding in one fixed-depth forward pass without any trellis search or
-iteration. This is the regime the paper targets, and the result holds for rates 1/2 and 2/3. On the 64-state
-codes the trellis decoders remain ahead; Section~\ref{sec:states} analyses this regime.
+iteration, and the result holds for rates 1/2 and 2/3. The reviewer's observation on the LTE code is correct:
+with the updated WAVA, the trellis decoders are ahead of \bc{} on both 64-state codes at all three SNRs.
+Section~\ref{sec:states} analyses this regime.
 
 \input{tables/tab_gap.tex}
 
 \subsection{Comment 2: complexity on the same device}
 \label{sec:time}
 
-\comment{Table~3 compares BC-TCCT on an H100 with classical decoders on a single CPU thread; the speed difference
-reflects both the algorithms and the hardware. More efficient exact ML decoders exist, e.g.\ [R2].}
+\comment{The speed comparison is not fair. Table 3 compares BC-TCCT on an H100 with classical decoders running on a
+single CPU thread. The speed difference reflects both the algorithms and the hardware. Moreover, the exact ML
+baseline runs the Viterbi algorithm once for each starting state, whereas more efficient exact ML decoders exist,
+e.g., [R2].}
 
 \resp We agree that a same-device comparison is more informative. All decoders were implemented in PyTorch,
 fully batched over frames (exact ML processes all $2^{km}$ anchors in parallel), and timed on the same NVIDIA
@@ -153,9 +161,10 @@ device, timing starts after warm-up and uses device synchronization. We also cou
 per frame.
 
 Table~\ref{tab:timing} shows that the decoding time of \bc{} is set only by $(N,d)$ and is
-independent of the number of trellis states: at batch~1 it is about 3.0\,ms for every code, on par with or
-faster than exact ML and WAVA(2) (2.9 to 6.2\,ms). At batch 2048 the vectorized trellis decoders reach 2.9 to
-7.5\,$\mu$s per frame and \bc{} 11 to 105\,$\mu$s. The operation count of exact ML grows as $2^{2km}$ per
+independent of the number of trellis states. At batch~1, where every decoder is dominated by the per-call
+overhead of the framework, it is about 3.0\,ms for every code, comparable to or faster than exact ML and WAVA(2)
+(2.9 to 6.2\,ms). At batch 2048 the vectorized trellis decoders are faster: 2.9 to 7.5\,$\mu$s per frame against
+11 to 105\,$\mu$s for \bc{}. The operation count of exact ML grows as $2^{2km}$ per
 section, from $1.3\times10^{3}$ to $3.3\times10^{5}$ add-compare-select operations per frame, whereas \bc{}
 requires $0.09$ to $2.3$\,GFLOP per frame independently of the memory. The final version replaces Table~3 by
 this same-device comparison, presents \bc{} by its accuracy per parameter and its fixed-depth, frame-parallel
@@ -169,19 +178,19 @@ Table~\ref{tab:cpu} in the Appendix visualize the GPU measurements and add the C
 \subsection{Comment 3: weight sharing, frame error rate and training seeds}
 \label{sec:share}
 
-\comment{Provide the missing BER for the non-shared-weight model in Table~1 to verify the effect of weight sharing
-independently. It is also recommended to include the FER results and results under different training random
-seeds.}
+\comment{The ablation and evaluation are incomplete. The authors should provide the missing BER for the
+non-shared-weight model in Table 1, to verify the effect of weight sharing independently. It is also recommended to
+include the FER results and results under different training random seeds.}
 
 \resp We trained the unshared model of Table~1 (identical architecture, $d=2N$, distance prior, no parameter
-tying) and \bc{} with three independent training seeds, with the same protocol and number of epochs, on the
-(2,1,3) code and the 802.11 (2,1,7) code, and measured BER and FER for every model.
+tying, one seed) and \bc{} with three independent training seeds, with the same protocol and number of epochs, on
+the (2,1,3) code and the 802.11 (2,1,7) code, and measured BER and FER for every model.
 
 Table~\ref{tab:sharingshort} and Fig.~\ref{fig:share} show that weight sharing \emph{improves} accuracy while using
 only 3.4\% and 6.2\% of the parameters: $-\ln(\mathrm{BER})$ increases by 0.19 to 0.28 nats on (2,1,3) and by
 0.31 to 0.77 nats on (2,1,7), with a corresponding reduction of the FER, and the gain grows with the SNR. Across
-three seeds the standard deviation of \bc{} is at most 0.11 nats, well below these gains. The quasi-cyclic
-sharing therefore acts as an inductive bias that improves generalization, not only as a compression device.
+three seeds the standard deviation of \bc{} is at most 0.11 nats, below these gains. This is consistent with
+quasi-cyclic sharing acting as a useful inductive bias and not only as a compression device.
 Table~\ref{tab:sharing} in the Appendix adds the FER and the seed standard deviations, and Table~\ref{tab:seeds}
 lists the individual seeds; their mean agrees with Table~2 of the paper within 0.1 nats on
 (2,1,3) and 0.3 nats on (2,1,7).
@@ -199,7 +208,7 @@ equivariant variant of Section~\ref{sec:equi}, and exact ML.}
 \subsection{Comment 3: Proposition 1}
 \label{sec:prop}
 
-\comment{Proposition~1 is a known result and [R1] should be cited.}
+\comment{Besides, Proposition 1 is a known result and [R1] should be cited.}
 
 \resp We agree. The correspondence between tail-biting convolutional codes and quasi-cyclic block codes is
 classical; the final version cites Solomon and van Tilborg [R1] and presents Proposition~1 as the known result on
@@ -213,20 +222,22 @@ block-circulant distance prior (Lemma~1), and the stride-$n$ parameter reuse ope
 \subsection{Comment 1: equivariance of the complete decoder}
 \label{sec:equi}
 
-\comment{Section~3.4 mentions that the output projection is not tied in the same way as the other layers. Does
-this affect the equivariance of the complete decoder?}
+\comment{The paper claims that the proposed decoder is group-shift-equivariant due to the block-circulant
+structure. However, Section 3.4 mentions that the output projection is not tied in the same way as the other layers.
+I wonder whether this affects the equivariance of the complete decoder.}
 
-\resp We thank the reviewer for this insightful question. In \bc{} the embedding, all attention projections and
+\resp We thank the reviewer for this insightful question. It does: with the untied output projection the complete
+decoder is not exactly equivariant. In \bc{} the embedding, all attention projections and
 both feed-forward matrices are reconstructed from $2n$ representative rows, so these maps commute with the group
 shift. Exact equivariance of the complete decoder additionally requires (i) tying the output head and the final
 $d\to1$ projection, (ii) sharing the layer-normalization gains along shift orbits, and (iii) forming each
-attention head from complete shift orbits of the feature dimensions. We built this \emph{fully equivariant}
-variant and measured equivariance directly: each received word is shifted by one trellis section, decoded and
+attention head from complete shift orbits of the feature dimensions, which gives $2n$ heads instead of 8. We built
+this \emph{fully equivariant} variant and measured equivariance directly: each received word is shifted by one trellis section, decoded and
 shifted back.
 
 Table~\ref{tab:equishort} and Fig.~\ref{fig:equi} show that the fully equivariant variant decodes every shifted frame
-identically, uses a further 18 to 26\% fewer parameters, and reaches comparable BER (Table~\ref{tab:sharingshort}): slightly better than
-\bc{} on (2,1,3) and within 0.05 to 0.25 nats on (2,1,7). The paper's \bc{} is already much closer to equivariance
+identically, uses a further 18 to 26\% fewer parameters, and reaches comparable BER (Table~\ref{tab:sharingshort}, one seed): on par with or slightly better than
+\bc{} on (2,1,3) and 0.05 to 0.25 nats below it on (2,1,7). The paper's \bc{} is already closer to equivariance
 than the unshared model (94 to 98\% versus 87 to 96\% identical decisions). The final version states precisely
 which parts of \bc{} are equivariant and includes the fully equivariant variant.
 
@@ -242,8 +253,9 @@ which parts of \bc{} are equivariant and includes the fully equivariant variant.
 \subsection{Comment 2: contribution of each component}
 \label{sec:comp}
 
-\comment{The method combines block-circulant parameter sharing, a square parity-check matrix and a circular
-Tanner-distance attention prior; it is not entirely clear how much each component contributes.}
+\comment{The proposed method combines several structural designs, including block-circulant parameter sharing, a
+square parity-check matrix, and a circular Tanner-distance attention prior. Although some ablation results are
+provided, it is still not entirely clear how much each component contributes to the overall improvement.}
 
 \resp Table~\ref{tab:comp} and Fig.~\ref{fig:comp} decompose the total gain of \bc{} over the parameter-matched
 ECCT, which ranges from 0.54 to 2.30 nats. The step from ECCT$_{\mathrm{pm}}$ to the mask ablation introduces the
@@ -252,8 +264,10 @@ contributes 0.45 to 2.38 nats and is the largest gain on every code. Replacing t
 Tanner-distance prior adds up to 0.89 nats, and its benefit grows with the number of trellis states: it is
 neutral on the 4- and 8-state codes and contributes 0.20 to 0.89 nats from 16 states upward, exactly where
 long-range interactions matter. The new runs of Section~\ref{sec:share} isolate weight sharing alone at fixed
-architecture and dimension: 0.19 to 0.77 nats. The one-component-at-a-time chain is being completed for all five
-codes (configuration \url{configs/tier_E.txt} in the repository) and will be included in the final version.
+architecture and dimension: 0.19 to 0.77 nats. This third row is measured with the released implementation and is
+not additive with the first two, which use the entries of Table~2 of the paper. The complete
+one-component-at-a-time chain (configuration \url{configs/tier_E.txt} in the repository) will be included in the
+final version.
 
 \input{tables/tab_components.tex}
 
@@ -267,19 +281,23 @@ codes (configuration \url{configs/tier_E.txt} in the repository) and will be inc
 \subsection{Comment 3: codes with 64 trellis states}
 \label{sec:states}
 
-\comment{Performance is noticeably worse for the 64-state codes, especially the LTE code. Why does the performance
-decrease for larger constraint lengths, and could this limitation be addressed?}
+\comment{The proposed decoder performs quite well for convolutional codes with a small number of trellis states.
+However, its performance is noticeably worse for the 64-state codes, especially the LTE code, where it does not
+outperform WAVA(2) in Table 2. It would be interesting to understand why the performance decreases for larger
+constraint lengths and whether this limitation could be addressed.}
 
 \resp Fig.~\ref{fig:states} plots the distance of \bc{} to exact ML against $km=\log_2(\text{trellis states})$.
 The distance is governed by the state count, not by the rate or the block length: the rate-2/3 $[120,80]$ code is
-decoded within 0.5 to 0.6 nats of ML, whereas the short $[40,20]$ 802.11 code is not. Two mechanisms explain this
-trend. First, error events of a code with syndrome-former memory $m_h$ span $m_h+1$ trellis sections, so the
-decoder must resolve longer-range dependencies as the memory grows. Second, by Proposition~2 each of the $n$
-error-correction-pattern classes must cover a number of local error configurations that grows as $2^{km}$, while
-the depth (six layers) and the canonical dimension $d=2N$ remain fixed. The same trend is reported for
-zero-state convolutional codes by the Transformer decoder of [12]. The analysis points directly to remedies,
-which the final version discusses: deeper decoders, rational scalings $d=rN$ with $r>2$ that refine each Tanner
-node into several features, and attention that aggregates over trellis sections.
+decoded within 0.5 to 0.6 nats of ML, whereas the short $[40,20]$ 802.11 code is not. We attribute this trend to
+two mechanisms. First, every parity check of a code with syndrome-former memory $m_h$ spans $m_h+1$ trellis
+sections and error events lengthen with the memory, so the decoder must resolve longer-range dependencies.
+Second, the number of trellis states, and with it the number of local error configurations that each of the $n$
+error-correction-pattern classes of Proposition~2 must cover, grows as $2^{km}$, while the depth (six layers) and
+the canonical dimension $d=2N$ remain fixed. A similar pattern appears for zero-state convolutional codes in
+Table~1 of [12], where the largest gap of the Transformer decoder to the Viterbi algorithm occurs for the
+constraint-length-7 code. These mechanisms suggest remedies, which the final version discusses: deeper decoders,
+rational scalings $d=rP$ with $r>1$ (where $P=2N$) that refine each Tanner node into several features, and
+attention that aggregates over trellis sections.
 
 \begin{figure}[!t]
 \centering
@@ -292,11 +310,16 @@ codes are offset horizontally for readability.}
 \subsection{Comment 4: decoding time}
 \label{sec:time2}
 
-\comment{The neural decoders are evaluated on a GPU with a large batch size while the conventional decoders run on
-a CPU; provide additional discussion of the computational complexity.}
+\comment{The decoding-time results in Table 3 are interesting, but the neural decoders are evaluated on a GPU with a
+large batch size, while the conventional decoders run on a CPU. This makes the speed comparison somewhat difficult
+to interpret. It would be helpful if the authors could provide some additional discussion of the computational
+complexity or clarify the practical latency advantages of the proposed decoder.}
 
 \resp This comment coincides with Comment~2 of Reviewer 93C8; the same-device measurements and operation counts
-are reported in Section~\ref{sec:time}.
+are reported in Section~\ref{sec:time}. In summary, on the same device the trellis decoders are faster at large
+batch sizes and require fewer arithmetic operations, while the latency of \bc{} does not depend on the number of
+trellis states and is comparable at batch~1. The final version presents \bc{} by its accuracy per parameter and
+its fixed-depth, frame-parallel structure.
 
 %=====================================================================================================
 \section{Changes in the Final Version}
